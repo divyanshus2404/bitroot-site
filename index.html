@@ -1,402 +1,215 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#ffffff">
-<title>Bitroot</title>
-<meta name="description" content="Bitroot is a local engineering memory for humans and AI agents: it maps how your code connects, keeps the decisions behind it, and shows what a change touches.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Sofia+Sans+Condensed:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-/* VOICE  startup landing page: confident, plain, exact; nothing claimed that isn't built or measured
-   IDEA   an annual-report cover: one flat vermilion field carrying the product itself
-   PICTURE a real Bitroot change report, as the tool prints it, sitting on the red field
-   COLOUR white, black, vermilion #ff4a1c; always light
-   TYPE   Sofia Sans Condensed 800 display, Instrument Sans text, JetBrains Mono for the product
-   LAYOUT title and promise across the top, the report full width below on red; everything stacks under 760px */
-:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--soft:#5a5551;--line:#e7e2de;--panel:#f6f3f1;--red:#ff4a1c;--term:#151110;--termink:#efe7e2;--termsoft:#a39892}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(42px,6.4vw,84px)}
-h2{font-size:clamp(32px,4.2vw,52px)}
-h3{font-size:24px;font-weight:700;letter-spacing:-.01em}
-p{margin:0}
-.wrap{max-width:1180px;margin:0 auto}
-.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
-.soft{color:var(--soft)}
-nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:28px;padding:12px max(5vw,16px);max-width:calc(1180px + 10vw)}
-.logo{display:flex;align-items:center;gap:10px;font:800 25px/1 "Sofia Sans Condensed",sans-serif;text-decoration:none}
-.links{display:flex;gap:24px;margin-left:auto}
-.links a{text-decoration:none;color:var(--soft);font-weight:500;font-size:16px;transition:color .15s}
-.links a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap;border:0;cursor:pointer;font-family:inherit;transition:transform .15s,filter .15s}
-.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
-.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px currentColor}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
-/* hero */
-.hero{padding-bottom:0}
-.top{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px 64px;align-items:end}
-.top p{font-size:clamp(18px,1.5vw,20px);color:var(--soft)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.stage{margin-top:clamp(36px,5vw,64px);background:var(--red);padding:clamp(28px,5vw,64px) max(5vw,16px) 0}
-.stage .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:28px 48px;align-items:end}
-.stage aside{color:#fff;padding-bottom:clamp(28px,5vw,64px);display:grid;gap:14px;align-content:end}
-.stage aside b{font:800 clamp(28px,2.8vw,36px)/1.05 "Sofia Sans Condensed",sans-serif}
-.stage aside p{font-size:16px;opacity:.95}
-.term{background:var(--term);color:var(--termink);border-radius:14px 14px 0 0;font:14px/1.55 "JetBrains Mono",ui-monospace,Menlo,monospace;overflow:hidden}
-.bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid #2c2522}
-.bar i{width:11px;height:11px;border-radius:50%;background:#3a3230}
-.bar span{margin-left:10px;color:var(--termsoft);font-size:13px}
-.body{padding:18px 20px 26px;display:grid;gap:14px}
-.cmd b{color:#ff8a64;font-weight:500}
-.sec{display:grid;gap:6px}
-.sec h4{margin:0;font:500 14px/1.4 "JetBrains Mono",monospace;color:var(--termsoft)}
-.sec h4 em{font-style:normal;color:var(--termink)}
-.row{display:grid;grid-template-columns:1.3em minmax(0,1fr);gap:0 6px}
-.row>span{overflow-wrap:anywhere}
-.row .m{color:#ff8a64}
-.row small{grid-column:2;color:var(--termsoft);font-size:12.5px;line-height:1.45}
-.tag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;font-size:11.5px;background:#2c2522;color:#d9cdc6;vertical-align:1px;white-space:nowrap}
-.tag.inf{background:#3b2a22;color:#ffb08f}
-.foot{color:var(--termsoft);font-size:12.5px;border-top:1px dashed #3a3230;padding-top:12px}
-.rise{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0) * 90ms + 150ms)}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-/* problem / shift */
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:40px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.split>div{padding:28px 30px 32px;display:grid;gap:18px;align-content:start}
-.split>div+div{background:var(--panel);border-left:1px solid var(--line)}
-.split h3 small{display:block;font:600 15px/1.3 "Instrument Sans",sans-serif;letter-spacing:0;color:var(--soft);margin-bottom:6px}
-.split ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.split li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;line-height:1.5}
-.split li svg{margin-top:3px}
-/* architecture */
-.arch{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1.5fr) 44px minmax(0,1fr);align-items:stretch;margin-top:44px}
-.col{display:grid;gap:10px;align-content:center}
-.col>span{font-weight:600;font-size:15px;color:var(--soft)}
-.chip{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);display:grid;gap:2px}
-.chip b{font-weight:600}
-.chip small{color:var(--soft);font-size:14px;line-height:1.4}
-.chip.next{border-style:dashed}
-.chip.next b::after{content:"next";margin-left:8px;font:600 12px/1 "Instrument Sans",sans-serif;color:var(--red);vertical-align:2px}
-.core{background:var(--red);color:#fff;border-radius:18px;padding:22px;display:grid;gap:12px}
-.core>b{font:800 30px/1 "Sofia Sans Condensed",sans-serif}
-.core>p{font-size:15px;opacity:.95}
-.eng{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.eng div{background:rgba(255,255,255,.14);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.35}
-.eng div b{display:block;font-size:15px}
-.eng .wide{grid-column:1/-1}
-.arrow{display:grid;place-items:center;color:var(--soft)}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:44px}
-.step{display:grid;gap:10px;align-content:start;padding-top:18px;border-top:3px solid var(--ink)}
-.step .k{color:var(--red);font-weight:600}
-.step p{color:var(--soft);font-size:16px}
-.step code{font:13px "JetBrains Mono",monospace;background:var(--bg);padding:2px 6px;border-radius:5px;color:var(--ink);overflow-wrap:anywhere}
-/* agents */
-.agents{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px 64px;align-items:center}
-.agents .lead{color:var(--soft);font-size:19px;margin-top:14px}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.tools code{font:13px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--bg)}
-.tools code.w{border-style:dashed;color:var(--soft)}
-.legend{margin-top:12px;font-size:14px;color:var(--soft)}
-.legend code{font:13px "JetBrains Mono",monospace}
-.cfg{background:var(--red);border-radius:18px;padding:clamp(16px,2.5vw,28px)}
-.cfg .term{border-radius:12px}
-.cfg pre{margin:0;padding:18px 20px;font:13.5px/1.7 "JetBrains Mono",monospace;overflow-x:auto}
-.cfg pre span{color:var(--termsoft)}
-.cfg pre b{color:#ff8a64;font-weight:500}
-/* principles */
-.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 44px;margin-top:40px}
-.rules div{display:grid;gap:8px;align-content:start}
-.rules p{color:var(--soft);font-size:16px}
-/* numbers */
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 36px;margin-top:40px}
-.nums div{display:grid;gap:6px;align-content:start;border-top:1px solid var(--line);padding-top:16px}
-.nums b{font:800 clamp(42px,4.6vw,60px)/1 "Sofia Sans Condensed",sans-serif;color:var(--red);white-space:nowrap}
-.nums span{color:var(--soft);font-size:15px;line-height:1.45}
-.note{margin-top:22px;font-size:14px;color:var(--soft)}
-/* roadmap */
-.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px}
-.road div{padding:18px 20px 0 0;border-top:6px solid var(--line);display:grid;gap:6px;align-content:start}
-.road div.on{border-color:var(--red)}
-.road small{font-size:14px;color:var(--soft);font-weight:600}
-.road div.on small{color:var(--red)}
-.road p{color:var(--soft);font-size:16px}
-/* faq */
-.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px 64px}
-details{border-top:1px solid var(--line)}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-weight:600;font-size:18px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--red);font-size:24px;line-height:1;transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--soft);padding:0 0 20px;max-width:60ch}
-/* close */
-.closing{background:var(--red);color:#fff}
-.closing .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px 56px;align-items:center}
-.closing p{margin-top:14px;font-size:19px}
-.closing pre{margin:0;background:var(--term);color:var(--termink);border-radius:12px;padding:18px 20px;font:14px/1.7 "JetBrains Mono",monospace;overflow-x:auto}
-.closing pre span{color:var(--termsoft)}
-.copy{display:flex;justify-content:flex-end;margin-top:10px}
-.copy .btn{background:transparent;box-shadow:inset 0 0 0 1.5px #fff}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;color:var(--soft);font-size:15px}
-footer{border-top:1px solid var(--line)}
-@media(max-width:1000px){.agents{grid-template-columns:minmax(0,1fr)}.steps,.nums,.road{grid-template-columns:repeat(2,minmax(0,1fr))}.road div{padding-bottom:22px}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.arch{grid-template-columns:minmax(0,1fr)}.arrow{height:40px}.arrow svg{transform:rotate(90deg)}}
-@media(max-width:760px){.links{display:none}nav .btn{margin-left:auto}.top,.stage .wrap,.faq,.closing .wrap{grid-template-columns:minmax(0,1fr)}.stage aside{padding-bottom:0}.split{grid-template-columns:minmax(0,1fr)}.split>div+div{border-left:0;border-top:1px solid var(--line)}}
-@media(max-width:560px){.steps,.nums,.road,.rules{grid-template-columns:minmax(0,1fr)}.term{font-size:13px}.body{padding:16px 14px 22px}.eng{grid-template-columns:minmax(0,1fr)}.split>div{padding:22px 18px 26px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise{animation:none}.btn{transition:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10100f">
+  <meta name="description" content="Bitroot gives developers and AI coding agents a shared, persistent understanding of a codebase — its structure, relationships, decisions and change impact.">
+  <title>Bitroot — Engineering intelligence for the age of AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#10100f;--panel:#171715;--panel2:#1d1d1a;--ink:#f4f1eb;--muted:#a09d94;--line:#30302b;--accent:#ff603b;--accent2:#ff9478;--green:#a6d9a2;--mono:"DM Mono",monospace;--sans:"DM Sans",sans-serif;--display:"Space Grotesk",sans-serif;--max:1160px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}::selection{background:var(--accent);color:#fff}
+    .shell{width:min(var(--max),calc(100% - 48px));margin:auto}.mono{font:12px var(--mono);letter-spacing:.02em}.muted{color:var(--muted)}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent2);font:12px var(--mono);letter-spacing:.12em;text-transform:uppercase}.eyebrow:before{content:"";width:22px;height:1px;background:var(--accent)}
+    .nav{height:76px;position:sticky;top:0;z-index:20;background:rgba(16,16,15,.86);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}.navin{height:100%;display:flex;align-items:center;gap:34px}.brand{display:flex;align-items:center;gap:10px;font:700 21px var(--display);letter-spacing:-.06em}.mark{width:28px;height:28px;border-radius:8px;background:var(--accent);display:grid;place-items:center}.mark svg{width:19px;height:19px}.navlinks{display:flex;align-items:center;gap:28px;margin-left:auto}.navlinks a{font-size:13px;color:var(--muted);transition:color .2s}.navlinks a:hover{color:var(--ink)}.navcta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 18px;border-radius:7px;background:var(--accent);color:white;font-size:13px;font-weight:700;transition:transform .2s,background .2s}.navcta:hover,.btn:hover{transform:translateY(-2px);background:#ff7655}.btn.secondary{background:transparent;border:1px solid #48453f;color:var(--ink)}.btn.secondary:hover{border-color:var(--accent);background:rgba(255,96,59,.07)}.arrow{font-size:17px;line-height:1}
+    .hero{position:relative;padding:104px 0 86px;overflow:hidden}.hero:before{content:"";position:absolute;width:780px;height:620px;right:-300px;top:-190px;background:radial-gradient(ellipse,rgba(255,96,59,.13),transparent 67%);pointer-events:none}.hero:after{content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;background-image:radial-gradient(#aaa49a .7px,transparent .7px);background-size:28px 28px;mask-image:linear-gradient(90deg,black,transparent 78%)}.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr .9fr;gap:70px;align-items:center}.hero h1{font:600 clamp(48px,6.5vw,82px)/1.02 var(--display);letter-spacing:-.075em;margin:25px 0 24px;max-width:720px}.hero h1 span{color:var(--accent)}.hero-copy{max-width:550px;color:#bbb7ae;font-size:18px;line-height:1.7}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:32px;color:var(--muted);font:11px var(--mono)}.hero-meta span{display:flex;align-items:center;gap:8px}.dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 12px rgba(166,217,162,.5)}
+    .visual{position:relative}.visual-glow{position:absolute;inset:12% -8%;background:radial-gradient(ellipse,rgba(255,96,59,.13),transparent 68%);filter:blur(18px)}.terminal{position:relative;background:#141412;border:1px solid #3a3933;border-radius:12px;overflow:hidden;box-shadow:0 28px 90px #0008;transform:perspective(1100px) rotateY(-4deg) rotateX(2deg)}.termbar{height:43px;border-bottom:1px solid #30302b;display:flex;align-items:center;padding:0 15px;gap:7px}.traffic{width:8px;height:8px;border-radius:50%;background:#5a5750}.termname{margin-left:9px;color:#77746d;font:10px var(--mono)}.termstatus{margin-left:auto;color:#8fba88;font:10px var(--mono)}.termcontent{padding:22px 22px 24px;font:11px/1.8 var(--mono);color:#d7d2c9}.prompt{color:var(--accent2)}.dim{color:#817d74}.termheading{margin:19px 0 7px;color:#9b978d;font-size:10px;letter-spacing:.08em;text-transform:uppercase}.termline{display:flex;gap:10px;align-items:flex-start}.termline .ok{color:var(--green)}.termline .warn{color:#ffc17e}.termline .path{color:#f0e8dc}.termline small{display:block;color:#817d74;font-size:10px}.termfoot{border-top:1px dashed #393831;margin-top:17px;padding-top:12px;color:#817d74;font-size:10px}.floating{position:absolute;right:-18px;bottom:-24px;background:#20201c;border:1px solid #48443c;border-radius:8px;padding:12px 15px;box-shadow:0 12px 35px #0008;font:10px var(--mono);color:#bcb7ad}.floating b{display:block;color:var(--green);font-size:13px;margin-bottom:2px}
+    .trustbar{border-block:1px solid var(--line);padding:21px 0}.trustin{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.trustin p{color:var(--muted);font-size:12px;margin:0}.trustitems{display:flex;gap:26px;flex-wrap:wrap;color:#d4d0c7;font:11px var(--mono)}.trustitems span:before{content:"↗";color:var(--accent);margin-right:8px}
+    section{padding:104px 0}.section-head{max-width:690px}.section-head h2{font:600 clamp(36px,4.7vw,58px)/1.08 var(--display);letter-spacing:-.065em;margin:18px 0}.section-head p{color:var(--muted);font-size:17px;max-width:620px}.problem{background:#151513}.problem-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:start}.problem-list{display:grid;gap:0;border-top:1px solid var(--line)}.problem-item{display:grid;grid-template-columns:38px 1fr;gap:16px;padding:21px 0;border-bottom:1px solid var(--line)}.problem-item .num{font:12px var(--mono);color:var(--accent)}.problem-item b{display:block;font-size:16px;margin-bottom:4px}.problem-item p{color:var(--muted);font-size:14px;margin:0}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:52px}.feature{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:25px;min-height:230px;transition:border-color .2s,transform .2s}.feature:hover{border-color:#685047;transform:translateY(-3px)}.feature-icon{width:38px;height:38px;border:1px solid #554138;background:rgba(255,96,59,.08);border-radius:9px;display:grid;place-items:center;color:var(--accent2);font-size:18px}.feature h3{font:600 19px var(--display);letter-spacing:-.04em;margin:24px 0 8px}.feature p{font-size:14px;color:var(--muted);margin:0}
+    .architecture{background:#151513}.arch-wrap{margin-top:50px;border:1px solid var(--line);border-radius:12px;padding:30px;background:#11110f}.arch-top{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:14px;align-items:stretch}.arch-col{display:flex;flex-direction:column;gap:10px}.arch-label{color:var(--muted);font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}.arch-node{border:1px solid #393831;border-radius:7px;padding:13px 14px;background:#1a1a17}.arch-node b{display:block;font-size:13px}.arch-node small{color:var(--muted);font-size:11px}.core{border:1px solid rgba(255,96,59,.6);background:linear-gradient(145deg,rgba(255,96,59,.15),rgba(255,96,59,.04));border-radius:9px;padding:20px}.core-title{font:600 25px var(--display);letter-spacing:-.05em}.core p{color:var(--muted);font-size:12px;margin:4px 0 17px}.core-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.core-cell{padding:11px;border:1px solid #4b3932;border-radius:6px;background:#191613;font-size:11px;color:#c6c0b6}.core-cell b{display:block;color:var(--ink);font-size:12px;margin-bottom:2px}.core-cell.wide{grid-column:1/-1}.arch-arrow{display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:22px}.arch-bottom{border-top:1px solid var(--line);margin-top:22px;padding-top:17px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font:10px var(--mono)}
+    .workflow{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px}.workstep{border-top:1px solid #5a5147;padding-top:17px}.workstep .stepno{color:var(--accent);font:11px var(--mono)}.workstep h3{font:600 19px var(--display);letter-spacing:-.04em;margin:13px 0 8px}.workstep p{color:var(--muted);font-size:13px}.workstep code{font:10px var(--mono);color:#f0a18b;background:#261b17;padding:4px 7px;border-radius:4px}
+    .agents{background:#151513}.agent-layout{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.agent-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:25px}.agent-tags span{font:10px var(--mono);border:1px solid #3a3933;padding:7px 10px;border-radius:5px;color:#d4d0c7}.agent-tags .future{border-style:dashed;color:var(--muted)}.config{border:1px solid #3b3932;border-radius:10px;overflow:hidden;background:#11110f}.config-head{padding:13px 16px;border-bottom:1px solid #333129;display:flex;justify-content:space-between;color:var(--muted);font:10px var(--mono)}pre{margin:0;white-space:pre;overflow:auto}.config pre{padding:22px;font:11px/1.9 var(--mono);color:#d6d0c7}.codekey{color:var(--accent2)}.codecomment{color:#77746d}.agent-note{margin-top:15px;color:var(--muted);font-size:12px}
+    .proof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:45px}.proof{border-top:1px solid #514a40;padding-top:17px}.proof strong{font:600 clamp(34px,4vw,48px)/1 var(--display);letter-spacing:-.07em;color:var(--accent2);display:block}.proof span{display:block;color:var(--muted);font-size:12px;margin-top:10px;max-width:190px}.disclaimer{color:#77746d;font-size:11px;margin-top:24px}
+    .install{background:var(--accent);color:#fff}.install .eyebrow{color:#ffe0d6}.install .eyebrow:before{background:#fff}.install .section-head p{color:#ffe4dc}.install-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}.installbox{background:#171512;border:1px solid rgba(0,0,0,.25);border-radius:10px;overflow:hidden;box-shadow:0 22px 55px #7c291e44}.installhead{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid #39332e;color:#a9a197;font:10px var(--mono)}.installbox pre{padding:23px;font:11px/2 var(--mono);color:#e9e3d9;white-space:pre-wrap}.copybtn{border:1px solid #61564b;background:#28231e;color:#fff;padding:7px 10px;border-radius:5px;font:10px var(--mono);cursor:pointer}.copybtn:hover{border-color:var(--accent2)}.install-foot{color:#ffe4dc;font-size:12px;margin-top:14px}.faq-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:80px}.faqs{border-top:1px solid var(--line)}details{border-bottom:1px solid var(--line)}summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:20px}summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--accent);font:20px var(--mono)}details[open] summary:after{content:"−"}details p{margin:0;padding:0 30px 20px 0;color:var(--muted);font-size:13px;max-width:650px}
+    footer{border-top:1px solid var(--line);padding:27px 0}.footerin{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.footerbrand{font:600 16px var(--display)}.footerin p,.footerlinks{font-size:11px;color:var(--muted)}.footerlinks{display:flex;gap:20px}.footerlinks a:hover{color:var(--ink)}
+    @media(max-width:900px){.hero-grid,.problem-grid,.agent-layout,.install-grid,.faq-grid{grid-template-columns:1fr;gap:44px}.hero{padding-top:75px}.hero-grid{gap:55px}.visual{max-width:650px}.problem-grid{gap:30px}.arch-top{grid-template-columns:1fr}.arch-arrow{height:22px;transform:rotate(90deg)}.workflow{grid-template-columns:repeat(2,1fr)}.proof-grid{grid-template-columns:repeat(2,1fr)}.faq-grid{gap:24px}.install-grid{gap:35px}}
+    @media(max-width:620px){.shell{width:min(var(--max),calc(100% - 34px))}.nav{height:66px}.navin{gap:12px}.navlinks{display:none}.navcta{margin-left:auto;padding:10px 13px;font-size:11px}.hero{padding:64px 0}.hero h1{font-size:clamp(44px,13vw,64px)}.hero-copy{font-size:16px}.hero-meta{gap:12px}.termcontent{padding:17px 14px;font-size:10px}.floating{right:0}.feature-grid{grid-template-columns:1fr}.feature{min-height:0}.workflow{grid-template-columns:1fr 1fr;gap:24px 15px}.proof-grid{gap:24px 14px}.proof strong{font-size:36px}.arch-wrap{padding:15px}.core-grid{grid-template-columns:1fr}.core-cell.wide{grid-column:auto}section{padding:74px 0}.section-head h2{font-size:39px}.installbox pre{font-size:9px;padding:16px}.footerin{align-items:flex-start;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+  </style>
 </head>
 <body>
-
-<nav aria-label="Main">
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="Bitroot home">
-      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="var(--red)"/><path d="M13 5v7m0 0-5 5m5-5 5 5m-5-5v9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
-      Bitroot
-    </a>
-    <div class="links">
-      <a href="#problem">Problem</a>
-      <a href="#how">How it works</a>
-      <a href="#agents">For agents</a>
-      <a href="#roadmap">Roadmap</a>
-      <a href="#faq">FAQ</a>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="shell navin">
+      <a class="brand" href="#top" aria-label="Bitroot home"><span class="mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v7m0 0-5 5m5-5 5 5m-5-5v9" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>bitroot</a>
+      <div class="navlinks"><a href="#why">Why Bitroot</a><a href="#engine">How it works</a><a href="#agents">For agents</a><a href="#proof">Under the hood</a></div>
+      <a class="navcta" href="#try">Get started <span class="arrow">↗</span></a>
     </div>
-    <a class="btn" href="#try">Try it locally</a>
-  </div>
-</nav>
+  </nav>
 
-<header id="top">
-  <div class="band hero">
-    <div class="wrap top">
-      <h1>Your AI agents forget your codebase every session. Bitroot remembers it.</h1>
-      <div>
-        <p>We're building a persistent engineering memory that sits under every project and every agent. It maps how your code connects, keeps the decisions behind it, and shows what a change touches before it ships.</p>
-        <div class="cta">
-          <a class="btn" href="#try">Try it locally</a>
-          <a class="btn line" href="#how">How it works</a>
+  <main id="top">
+    <header class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <div class="eyebrow">Engineering intelligence layer</div>
+          <h1>Your codebase has a story. <span>Your AI should know it.</span></h1>
+          <p class="hero-copy">Bitroot builds a persistent map of how your software works — its structure, relationships and engineering decisions — then makes that understanding available to you and your AI coding agents.</p>
+          <div class="hero-actions"><a class="btn" href="#try">Explore Bitroot <span class="arrow">↗</span></a><a class="btn secondary" href="#engine">See how it works <span class="arrow">↓</span></a></div>
+          <div class="hero-meta"><span><i class="dot"></i> Local-first by design</span><span>⌘ MCP compatible</span><span>◈ Open development</span></div>
+        </div>
+        <div class="visual" aria-label="Illustrative Bitroot change impact report">
+          <div class="visual-glow"></div>
+          <div class="terminal">
+            <div class="termbar"><i class="traffic"></i><i class="traffic"></i><i class="traffic"></i><span class="termname">bitroot / change-impact</span><span class="termstatus">● local</span></div>
+            <div class="termcontent">
+              <div><span class="prompt">❯</span> bitroot changes --staged</div>
+              <div class="termheading">Changed <span style="color:#eee">01 function</span></div>
+              <div class="termline"><span class="warn">~</span><span class="path">src/billing/price.ts :: calculatePrice<small>Implementation changed · signature unchanged</small></span></div>
+              <div class="termheading">Known dependents <span style="color:#eee">03</span></div>
+              <div class="termline"><span class="ok">↳</span><span class="path">src/checkout/summary.ts<small>Imports calculatePrice <b style="color:#8fba88">[resolved]</b></small></span></div>
+              <div class="termline"><span class="ok">↳</span><span class="path">src/cart/total.ts<small>Calls calculatePrice <b style="color:#8fba88">[resolved]</b></small></span></div>
+              <div class="termline"><span class="ok">↳</span><span class="path">src/invoices/create.ts<small>Calls calculatePrice <b style="color:#8fba88">[resolved]</b></small></span></div>
+              <div class="termheading">Worth reviewing</div>
+              <div class="termline"><span class="warn">!</span><span class="path">tests/billing/price.test.ts<small>Related test · candidate to run</small></span></div>
+              <div class="termline"><span class="warn">!</span><span class="path">"Prices include tax"<small>Engineering note anchored to modified code</small></span></div>
+              <div class="termfoot">Impact candidates are places to inspect — not predicted failures.</div>
+            </div>
+          </div>
+          <div class="floating"><b>One shared intelligence core</b>For developers + agents</div>
         </div>
       </div>
-    </div>
-  </div>
-  <div class="stage">
-    <div class="wrap">
-      <aside>
-        <b>Before you merge, know what you touched.</b>
-        <p>One command compares your edit with the code graph and the team's notes: what changed, what depends on it, which tests to run, which decisions to recheck.</p>
-      </aside>
-      <div class="term" role="img" aria-label="Example Bitroot change report for an edit to price() in app/pricing.py: two known dependents, one potentially affected function, two related tests and one memory to review.">
-        <div class="bar"><i></i><i></i><i></i><span>~/shop, example output</span></div>
-        <div class="body">
-          <div class="cmd rise" style="--d:0"><b>$</b> bitroot changes --staged</div>
-          <div class="sec rise" style="--d:1"><h4>Changed <em>1 function</em></h4>
-            <div class="row"><span class="m">~</span><span>app/pricing.py::price</span><small>body changed, signature unchanged</small></div></div>
-          <div class="sec rise" style="--d:2"><h4>Known dependents <em>2</em>, one resolved link away</h4>
-            <div class="row"><span class="m">→</span><span>app/checkout.py::checkout<span class="tag">resolved</span></span><small>calls price through its import</small></div>
-            <div class="row"><span class="m">→</span><span>app/pricing.py::Cart.total<span class="tag">resolved</span></span><small>calls price in the same file</small></div></div>
-          <div class="sec rise" style="--d:3"><h4>Potentially affected <em>1</em>, further away</h4>
-            <div class="row"><span class="m">⇢</span><span>app/checkout.py::pay<span class="tag">2 hops</span></span><small>calls checkout, which calls price</small></div></div>
-          <div class="sec rise" style="--d:4"><h4>Related tests <em>2</em></h4>
-            <div class="row"><span class="m">✓</span><span>tests/test_pricing.py::test_price</span></div>
-            <div class="row"><span class="m">✓</span><span>tests/test_checkout.py::test_pay</span></div></div>
-          <div class="sec rise" style="--d:5"><h4>Memories to review <em>1</em></h4>
-            <div class="row"><span class="m">!</span><span>"Prices include VAT"<span class="tag inf">decision</span></span><small>anchored to price, which was modified</small></div></div>
-          <div class="foot rise" style="--d:6">These are places to check, not predicted failures.</div>
+    </header>
+
+    <div class="trustbar"><div class="shell trustin"><p>A persistent understanding layer for modern software teams.</p><div class="trustitems"><span>Code relationships</span><span>Engineering memory</span><span>Change impact</span><span>Agent context</span></div></div></div>
+
+    <section class="problem" id="why">
+      <div class="shell problem-grid">
+        <div class="section-head"><div class="eyebrow">The context gap</div><h2>AI can read your code. But does it understand your system?</h2><p>Every new session starts with a context gap. Important decisions are scattered across commits, docs and conversations. Bitroot gives that knowledge a durable home.</p></div>
+        <div class="problem-list">
+          <div class="problem-item"><span class="num">01</span><div><b>Rediscovering the same code</b><p>Agents repeatedly explore files and relationships they already investigated in previous sessions.</p></div></div>
+          <div class="problem-item"><span class="num">02</span><div><b>Losing the reason behind a decision</b><p>Architectural constraints and trade-offs disappear into chat history or tribal knowledge.</p></div></div>
+          <div class="problem-item"><span class="num">03</span><div><b>Changes without enough context</b><p>A small edit can touch distant parts of a system. Finding what to recheck takes time.</p></div></div>
+          <div class="problem-item"><span class="num">04</span><div><b>Fragmented agent memory</b><p>Each coding tool builds its own picture. Your engineering knowledge should not be locked to one agent.</p></div></div>
         </div>
       </div>
-    </div>
-  </div>
-</header>
+    </section>
 
-<section class="band" id="problem">
-  <div class="wrap">
-    <h2>AI writes code faster than anyone can understand it.</h2>
-    <div class="split">
-      <div>
-        <h3><small>Today</small>Every session starts from zero.</h3>
-        <ul>
-          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="var(--soft)" stroke-width="2" stroke-linecap="round"/></svg><span>Agents re-read the repository to rediscover structure they explored yesterday.</span></li>
-          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="var(--soft)" stroke-width="2" stroke-linecap="round"/></svg><span>Why the code is the way it is lives in chat threads and people's heads.</span></li>
-          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="var(--soft)" stroke-width="2" stroke-linecap="round"/></svg><span>"What does this change break?" is answered with grep and hope.</span></li>
-          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="var(--soft)" stroke-width="2" stroke-linecap="round"/></svg><span>Tools show a guessed connection exactly like a certain one.</span></li>
-        </ul>
-      </div>
-      <div>
-        <h3><small>With Bitroot</small>Every session starts informed.</h3>
-        <ul>
-          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="var(--red)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The repository is indexed once and kept current; agents get a briefing, not a scavenger hunt.</span></li>
-          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="var(--red)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Decisions and constraints are stored next to the code they describe, with who said them.</span></li>
-          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="var(--red)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A change report lists dependents, related tests and notes to recheck.</span></li>
-          <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="var(--red)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Every link is labelled resolved or inferred, so you know what to trust.</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="how" style="background:var(--panel)">
-  <div class="wrap">
-    <h2>One brain between your code and every agent.</h2>
-    <p class="soft" style="max-width:44em;margin-top:14px;font-size:19px">Bitroot runs on your machine. It reads your repositories, builds a lasting model of them, and answers questions from that model instead of re-reading files.</p>
-    <div class="arch">
-      <div class="col">
-        <span>Your code</span>
-        <div class="chip"><b>Repositories</b><small>Python, TypeScript, JavaScript</small></div>
-        <div class="chip"><b>Git history</b><small>read, never written</small></div>
-        <div class="chip"><b>Team knowledge</b><small>decisions, constraints, known bugs</small></div>
-      </div>
-      <div class="arrow" aria-hidden="true"><svg width="30" height="16" viewBox="0 0 30 16"><path d="M1 8h26m-7-6 7 6-7 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="core">
-        <b>Bitroot Core</b>
-        <p>One local database. No cloud, no models, no paid APIs.</p>
-        <div class="eng">
-          <div><b>Index</b>files, symbols, imports</div>
-          <div><b>Graph</b>calls, imports, inheritance, tests</div>
-          <div><b>Memory</b>notes anchored to code</div>
-          <div><b>Search</b>code and memory, explained</div>
-          <div class="wide"><b>Change impact</b>what an edit touches and which tests to run</div>
+    <section>
+      <div class="shell">
+        <div class="section-head"><div class="eyebrow">What Bitroot brings together</div><h2>Not another chat memory. A model of your engineering system.</h2><p>Bitroot connects code structure with the decisions and context that explain it — then exposes that knowledge through a consistent local interface.</p></div>
+        <div class="feature-grid">
+          <article class="feature"><div class="feature-icon">⌘</div><h3>Codebase intelligence</h3><p>Index files, symbols and relationships to build a navigable picture of how your repository is put together.</p></article>
+          <article class="feature"><div class="feature-icon">◉</div><h3>Persistent engineering memory</h3><p>Keep decisions and constraints close to the code they describe, with provenance and verification context.</p></article>
+          <article class="feature"><div class="feature-icon">⌁</div><h3>Change impact</h3><p>Trace known dependents, related tests and memories worth revisiting when code changes.</p></article>
+          <article class="feature"><div class="feature-icon">⌕</div><h3>Focused context retrieval</h3><p>Give agents relevant project context instead of asking them to rediscover the whole repository.</p></article>
+          <article class="feature"><div class="feature-icon">⇄</div><h3>One core, many agents</h3><p>Keep engineering knowledge in Bitroot, not scattered across isolated agent-specific memory stores.</p></article>
+          <article class="feature"><div class="feature-icon">⌂</div><h3>Local by default</h3><p>Your index and project knowledge stay on your machine. Bitroot is designed to work without a hosted service.</p></article>
         </div>
       </div>
-      <div class="arrow" aria-hidden="true"><svg width="30" height="16" viewBox="0 0 30 16"><path d="M1 8h26m-7-6 7 6-7 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="col">
-        <span>Who asks</span>
-        <div class="chip"><b>You</b><small>command line with JSON output</small></div>
-        <div class="chip"><b>AI agents</b><small>through a local MCP server</small></div>
-        <div class="chip next"><b>Apps</b><small>local HTTP API and desktop app</small></div>
-      </div>
-    </div>
-    <div class="steps">
-      <div class="step"><span class="k">Index</span><h3>Read the repo</h3><p>Tree-sitter parses every file into symbols and imports. Later runs only re-parse what changed. <code>bitroot index</code></p></div>
-      <div class="step"><span class="k">Connect</span><h3>Map dependencies</h3><p>Calls, imports, base classes, component renders and tests become a graph, each link saying how it was found. <code>bitroot graph</code></p></div>
-      <div class="step"><span class="k">Remember</span><h3>Keep the why</h3><p>Record decisions next to the code. When that code changes, the note is flagged for review. <code>bitroot memory add</code></p></div>
-      <div class="step"><span class="k">Brief</span><h3>Answer before acting</h3><p>Context packages brief an agent on a task; change reports show what an edit touches. <code>bitroot context</code> <code>bitroot changes</code></p></div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section class="band" id="agents">
-  <div class="wrap agents">
-    <div>
-      <h2>Plug it into your coding agent.</h2>
-      <p class="lead">Bitroot speaks MCP, the open protocol coding agents use for tools. Your agent asks Bitroot for a briefing, the dependents of a function or the impact of its edit, and reads only what matters.</p>
-      <div class="tools" aria-label="MCP tools">
-        <code>retrieve_context</code><code>search_code</code><code>get_relationships</code><code>analyze_change_impact</code><code>retrieve_memory</code><code>get_project_structure</code><code>get_architecture</code><code>get_file_outline</code><code>list_projects</code><code class="w">record_engineering_memory</code><code class="w">refresh_index</code>
+    <section class="architecture" id="engine">
+      <div class="shell">
+        <div class="section-head"><div class="eyebrow">Under the hood</div><h2>One intelligence core. Every way you work.</h2><p>Your repository is the source. Bitroot builds a structured model locally. Developers and connected agents query the same source of engineering truth.</p></div>
+        <div class="arch-wrap">
+          <div class="arch-top">
+            <div class="arch-col"><div class="arch-label">01 / Inputs</div><div class="arch-node"><b>Repositories</b><small>Source files and project structure</small></div><div class="arch-node"><b>Git history</b><small>Changes and engineering context</small></div><div class="arch-node"><b>Project knowledge</b><small>Decisions, constraints, known issues</small></div></div>
+            <div class="arch-arrow">→</div>
+            <div class="core"><div class="arch-label">02 / Intelligence layer</div><div class="core-title">Bitroot Core</div><p>A local, structured model of your engineering system.</p><div class="core-grid"><div class="core-cell"><b>Index + parse</b>Files, symbols, imports</div><div class="core-cell"><b>Relationship graph</b>Calls, dependencies, tests</div><div class="core-cell"><b>Engineering memory</b>Decisions with provenance</div><div class="core-cell"><b>Context retrieval</b>Relevant knowledge on demand</div><div class="core-cell wide"><b>Change impact</b>Dependents, tests and knowledge to recheck</div></div></div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-col"><div class="arch-label">03 / Interfaces</div><div class="arch-node"><b>Developer CLI</b><small>Explore and query your project</small></div><div class="arch-node"><b>MCP clients</b><small>AI agents access shared context</small></div><div class="arch-node"><b>Future interfaces</b><small>API and visual workspace</small></div></div>
+          </div>
+          <div class="arch-bottom"><span>LOCAL DATABASE · PROJECT-SCOPED</span><span>ONE SHARED ENGINEERING CONTEXT</span><span>NO MODEL REQUIRED IN THE CORE</span></div>
+        </div>
+        <div class="workflow">
+          <div class="workstep"><span class="stepno">STEP 01</span><h3>Index your project</h3><p>Bitroot parses supported source files and builds a structured project index.</p><code>bitroot index</code></div>
+          <div class="workstep"><span class="stepno">STEP 02</span><h3>Map relationships</h3><p>Explore how symbols and files connect, with the evidence behind each link.</p><code>bitroot graph</code></div>
+          <div class="workstep"><span class="stepno">STEP 03</span><h3>Preserve the why</h3><p>Keep engineering notes and decisions available beyond an individual chat session.</p><code>bitroot memory</code></div>
+          <div class="workstep"><span class="stepno">STEP 04</span><h3>Give agents context</h3><p>Expose project intelligence through the CLI and local MCP server.</p><code>bitroot mcp</code></div>
+        </div>
       </div>
-      <p class="legend">Read-only by default. Dashed tools are only offered with <code>--allow-writes</code>, and memories an agent records are labelled as the agent's, never as verified.</p>
-    </div>
-    <div class="cfg">
-      <div class="term">
-        <div class="bar"><i></i><i></i><i></i><span>.mcp.json</span></div>
-<pre><span>// Claude Code, or any MCP client</span>
+    </section>
+
+    <section class="agents" id="agents">
+      <div class="shell agent-layout">
+        <div class="section-head"><div class="eyebrow">Agent-neutral by design</div><h2>Your agents change. Your engineering knowledge stays.</h2><p>Bitroot exposes project intelligence through MCP. Compatible coding agents can query the same code relationships, context and engineering memory instead of maintaining disconnected versions of your project.</p><div class="agent-tags"><span>Claude Code</span><span>MCP clients</span><span class="future">More adapters in progress</span></div><p class="agent-note">Agent integrations depend on the capabilities of each MCP client. Bitroot's core remains independent of any one agent.</p></div>
+        <div class="config">
+          <div class="config-head"><span>PROJECT CONFIGURATION</span><span>mcp.json</span></div>
+          <pre><span class="codecomment">// Example local MCP server configuration</span>
 {
   "mcpServers": {
-    <b>"bitroot"</b>: {
-      "command": "/path/to/BitRoot/.venv/bin/bitroot",
-      "args": ["mcp", "-p", "/path/to/your-project"]
+    <span class="codekey">"bitroot"</span>: {
+      "command": <span class="codekey">"/path/to/bitroot"</span>,
+      "args": [
+        <span class="codekey">"mcp"</span>,
+        <span class="codekey">"-p"</span>,
+        <span class="codekey">"/path/to/your-project"</span>
+      ]
     }
   }
 }</pre>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section class="band" id="principles" style="padding-top:0">
-  <div class="wrap">
-    <h2>Built to be trusted with your code.</h2>
-    <div class="rules">
-      <div><h3>Local first</h3><p>Everything lives in one SQLite file on your machine or your own drive. No account, no upload.</p></div>
-      <div><h3>Read-only</h3><p>Bitroot never writes into the repositories it analyses.</p></div>
-      <div><h3>Facts, labelled</h3><p>Resolved and inferred links are kept apart and named. Impact is shown as places to check, not predicted failures.</p></div>
-      <div><h3>Deterministic</h3><p>No AI models or embeddings in the core. The same code gives the same answer.</p></div>
-      <div><h3>With provenance</h3><p>Every memory records who wrote it, from what source, and when it was last verified.</p></div>
-      <div><h3>Agent neutral</h3><p>One brain for every tool, instead of a separate memory locked inside each one.</p></div>
-    </div>
-  </div>
-</section>
+    <section id="proof">
+      <div class="shell">
+        <div class="section-head"><div class="eyebrow">A look inside the engine</div><h2>Built on real repository analysis.</h2><p>Some early measurements from indexing and analysing the open-source Plane codebase. These are observations from the development environment, not universal performance guarantees.</p></div>
+        <div class="proof-grid">
+          <div class="proof"><strong>4,625</strong><span>Files indexed in approximately 4.5 seconds</span></div>
+          <div class="proof"><strong>~40k</strong><span>Code relationships derived and recorded</span></div>
+          <div class="proof"><strong>0.3s</strong><span>Median impact analysis time across 60 recent commits</span></div>
+          <div class="proof"><strong>17 / 21</strong><span>Code-and-test commits where the edited test was found</span></div>
+        </div>
+        <p class="disclaimer">Single-environment observations from project development records. Results vary by repository, hardware and language patterns.</p>
+      </div>
+    </section>
 
-<section class="band" id="numbers" style="padding-top:0">
-  <div class="wrap">
-    <h2>Measured on a real codebase.</h2>
-    <div class="nums">
-      <div><b>4,625</b><span>files in Plane, an open-source project tracker, indexed in about 4.5 s</span></div>
-      <div><b>~40k</b><span>code relationships derived, each with how it was found</span></div>
-      <div><b>0.3 s</b><span>median time to analyse one commit's impact, over 60 recent commits</span></div>
-      <div><b>17 of 21</b><span>commits changing code and tests where the edited test was found</span></div>
-    </div>
-    <p class="note">Single runs on one laptop, recorded in the project's decision records. Observations, not benchmarks.</p>
-  </div>
-</section>
-
-<section class="band" id="roadmap" style="background:var(--panel)">
-  <div class="wrap">
-    <h2>What we're building next.</h2>
-    <div class="road">
-      <div class="on"><small>Working now</small><h3>Core engine</h3><p>Index, relationships, memory, search, context packages and change impact, from the command line.</p></div>
-      <div class="on"><small>Working now</small><h3>Agent access</h3><p>A local MCP server, so coding agents query Bitroot directly instead of exploring files.</p></div>
-      <div><small>Then</small><h3>Interfaces</h3><p>A local HTTP API and a desktop app to browse what Bitroot knows.</p></div>
-      <div><small>Later</small><h3>Scale</h3><p>More languages, larger repositories, knowledge shared across projects.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="faq">
-  <div class="wrap faq">
-    <h2>Questions.</h2>
-    <div>
-      <details open><summary>Does my code leave my machine?</summary><p>No. Bitroot reads your repository locally and stores what it learns in a single SQLite file in a folder you choose. The MCP server talks only to the agent that launched it.</p></details>
-      <details><summary>Does it use AI to understand the code?</summary><p>No. Parsing, linking, search and impact analysis are deterministic. Bitroot gives AI agents better context without being a model itself.</p></details>
-      <details><summary>Which agents can use it?</summary><p>Any client that supports MCP over stdio, such as Claude Code. Without an agent, the same answers are available from the command line, with JSON output for scripts.</p></details>
-      <details><summary>Which languages does it support?</summary><p>Python, TypeScript and JavaScript are parsed today, including JSX components. Other files are tracked and searchable by path; more languages are on the roadmap.</p></details>
-      <details><summary>How is this different from search or an IDE?</summary><p>Search finds text. Bitroot keeps a model of how code connects and why it was written that way, keeps it between sessions, and makes it available to every agent you use.</p></details>
-      <details><summary>Can I trust the impact report?</summary><p>It separates links it followed from the code from links it inferred, and lists candidates to check rather than claiming anything is broken. Framework magic such as URL routing is not yet visible to it.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="band closing" id="try">
-  <div class="wrap">
-    <div>
-      <h2>Give your agents a memory.</h2>
-      <p>Bitroot is in early development. The core and the MCP server run today on your own repositories.</p>
-    </div>
-    <div>
-<pre id="cmds"><span># inside the Bitroot repository</span>
+    <section class="install" id="try">
+      <div class="shell install-grid">
+        <div class="section-head"><div class="eyebrow">Run it on your machine</div><h2>Give your codebase a memory.</h2><p>Bitroot is in early development. Start from the Bitroot repository, initialise a project, index it, and launch the local MCP server.</p><div class="hero-actions"><a class="btn secondary" style="border-color:#ffe0d6;color:white" href="https://github.com/divyanshus2404/bitroot" target="_blank" rel="noopener">View core repository <span class="arrow">↗</span></a></div></div>
+        <div><div class="installbox"><div class="installhead"><span>TERMINAL / QUICK START</span><button class="copybtn" id="copy" type="button">Copy commands</button></div><pre id="commands"># from the Bitroot repository
 uv sync --extra mcp
+
+# initialise and index your project
 uv run bitroot init ~/code/my-project
 uv run bitroot index ~/code/my-project
+
+# inspect changes and start MCP
 uv run bitroot changes -p ~/code/my-project
-uv run bitroot mcp -p ~/code/my-project</pre>
-      <div class="copy"><button class="btn" id="copy" type="button">Copy commands</button></div>
-    </div>
-  </div>
-</section>
+uv run bitroot mcp -p ~/code/my-project</pre></div><p class="install-foot">Requires the Bitroot source repository and a working Python / uv environment. Replace the example project path with your own.</p></div>
+      </div>
+    </section>
 
-<footer class="band" style="padding-block:28px">
-  <div class="wrap">
-    <span><b style="color:var(--ink)">Bitroot</b>: engineering intelligence for humans and AI agents.</span>
-    <span>Local-first. Early development.</span>
-  </div>
-</footer>
+    <section id="faq">
+      <div class="shell faq-grid">
+        <div class="section-head"><div class="eyebrow">Good questions</div><h2>Before you plug it in.</h2><p>Bitroot is being built in the open, with a focus on local control and transparent engineering context.</p></div>
+        <div class="faqs">
+          <details open><summary>Does my source code leave my machine?</summary><p>Bitroot is designed to index and store project data locally. Its local MCP server exposes that information to the client that launches it. Review your agent's own data-handling settings separately.</p></details>
+          <details><summary>Does Bitroot use an AI model?</summary><p>The core indexing, relationship analysis and retrieval are designed to be deterministic and do not require a hosted language model. AI agents can use Bitroot as a source of structured project context.</p></details>
+          <details><summary>Which languages are supported?</summary><p>Python, TypeScript and JavaScript are currently the main supported parsing targets. Coverage and relationship resolution can vary by language feature and framework.</p></details>
+          <details><summary>Can I trust a change impact report?</summary><p>Bitroot distinguishes relationships it can resolve from inferred candidates. Reports are intended to guide review and testing, not claim that a change will definitely break something.</p></details>
+          <details><summary>Is Bitroot tied to one coding agent?</summary><p>No. The core is separate from the agent interface, and MCP provides a common integration path for compatible clients. Specific adapters and workflows are being developed incrementally.</p></details>
+          <details><summary>Is it production-ready?</summary><p>Bitroot is in early development. It is suitable for experimentation and feedback; validate its results against your own repository before relying on it in critical workflows.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<script>
-{
-  const btn = document.getElementById('copy');
-  const cmds = document.getElementById('cmds');
-  btn.addEventListener('click', async () => {
-    const text = [...cmds.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
-    try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
-    catch { btn.textContent = 'Select the lines above'; }
-    setTimeout(() => { btn.textContent = 'Copy commands'; }, 2000);
-  });
-}
-</script>
+  <footer><div class="shell footerin"><div><div class="footerbrand">⌁ bitroot</div><p>Engineering intelligence for humans and AI agents.</p></div><div class="footerlinks"><a href="https://github.com/divyanshus2404/bitroot" target="_blank" rel="noopener">GitHub ↗</a><a href="#top">Back to top ↑</a></div><p>Local-first. Early development.</p></div></footer>
+  <script>
+    (() => {
+      const button = document.getElementById('copy');
+      const commands = document.getElementById('commands');
+      if (!button || !commands) return;
+      button.addEventListener('click', async () => {
+        const value = commands.textContent.trim();
+        try {
+          await navigator.clipboard.writeText(value);
+          button.textContent = 'Copied ✓';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(commands);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          button.textContent = 'Select and copy';
+        }
+        window.setTimeout(() => { button.textContent = 'Copy commands'; }, 2200);
+      });
+    })();
+  </script>
 </body>
 </html>
